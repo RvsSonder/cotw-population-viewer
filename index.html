@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12151a">
+  <meta name="description" content="COTW Population Viewer is a free Windows desktop app by RvsSonder for viewing local population data from theHunter: Call of the Wild.">
+  <title>COTW Population Viewer — by RvsSonder</title>
+  <style>
+    :root { color-scheme: dark; --bg:#12151a; --panel:#1a1e25; --panel2:#20252e; --line:#303641; --text:#f3f2ef; --muted:#aab1bc; --gold:#e6bd70; --blue:#8ecbe6; }
+    * { box-sizing:border-box }
+    html { scroll-behavior:smooth }
+    body { margin:0; background:radial-gradient(ellipse at 80% 0,#28303a 0,transparent 38rem),var(--bg); color:var(--text); font:16px/1.6 "Segoe UI",system-ui,sans-serif }
+    a { color:inherit }
+    .wrap { width:min(1080px,calc(100% - 40px)); margin:auto }
+    header { display:flex; align-items:center; justify-content:space-between; padding:22px 0 }
+    .brand { font-size:15px; font-weight:750; letter-spacing:.02em; text-decoration:none }
+    .brand span { color:var(--gold) }
+    nav { display:flex; gap:22px; align-items:center; color:var(--muted); font-size:14px }
+    nav a { text-decoration:none } nav a:hover { color:var(--text) }
+    .hero { display:grid; grid-template-columns:1fr 1fr; gap:54px; align-items:center; padding:68px 0 76px }
+    .eyebrow { color:var(--gold); font-size:12px; text-transform:uppercase; letter-spacing:.16em; font-weight:750 }
+    h1 { font-size:clamp(42px,6vw,66px); line-height:1.04; letter-spacing:-.045em; margin:14px 0 18px }
+    .lead { max-width:540px; color:#c2c7ce; font-size:18px }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 19px; border-radius:9px; background:var(--gold); color:#17191d; font-weight:750; text-decoration:none; transition:transform .15s,filter .15s }
+    .button:hover { transform:translateY(-2px); filter:brightness(1.08) }
+    .button.secondary { background:#272c35; color:var(--text); border:1px solid #424853 }
+    .fine { color:#929aa5; font-size:13px; margin-top:13px }
+    .preview { border:1px solid #3a404a; border-radius:15px; padding:18px; background:linear-gradient(145deg,#20252d,#171a20); box-shadow:0 26px 80px #0006; transform:rotate(1deg) }
+    .windowbar { display:flex; align-items:center; gap:7px; padding:2px 2px 16px; color:#f1eee8; font-size:12px; font-weight:700 }
+    .dot { width:8px;height:8px;border-radius:50%;background:#4a505b } .windowbar span:last-child { margin-left:auto;color:#9da5b0;font-weight:500 }
+    .stats { display:grid;grid-template-columns:repeat(3,1fr);gap:9px }
+    .stat { background:#252a33;border:1px solid #343a45;border-radius:8px;padding:11px }
+    .stat small { display:block;color:#aeb5bf;font-size:9px;letter-spacing:.1em;font-weight:700 }
+    .stat b { display:block;font-size:21px;margin-top:2px }
+    .stat.gold b { color:var(--gold) } .stat.blue b { color:var(--blue) }
+    .gridhead,.animal { display:grid;grid-template-columns:1.35fr 1fr .8fr 1fr;gap:8px;align-items:center }
+    .gridhead { margin-top:13px;padding:9px 10px;color:#aab1bc;font-size:9px;letter-spacing:.08em;font-weight:700 }
+    .animal { background:#242932;border:1px solid #303641;border-radius:7px;margin-top:5px;padding:9px 10px;font-size:11px;color:#e4e5e6 }
+    .badge { color:var(--blue);font-weight:800 }.badge.rare { color:var(--gold) }
+    .preview-note { color:#7f8793;text-align:right;font-size:10px;padding:10px 2px 0 }
+    section { padding:70px 0;border-top:1px solid #262b33 }
+    h2 { font-size:34px;line-height:1.2;letter-spacing:-.025em;margin:0 0 12px }
+    .section-lead { color:var(--muted);max-width:660px;margin:0 0 30px }
+    .features { display:grid;grid-template-columns:repeat(3,1fr);gap:14px }
+    .feature { border:1px solid var(--line);border-radius:11px;background:#191d23;padding:21px }
+    .feature .icon { color:var(--gold);font-size:20px }
+    .feature h3 { margin:8px 0 5px;font-size:16px }
+    .feature p { color:var(--muted);font-size:14px;margin:0 }
+    .install { display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start }
+    ol { padding-left:20px;color:#c6cbd2 } li { padding:0 0 10px 5px }
+    .callout { border:1px solid #3b414a;background:#1a1e24;border-radius:10px;padding:18px;color:var(--muted);font-size:14px }
+    .callout strong { color:var(--text) }
+    footer { border-top:1px solid #262b33;padding:25px 0 35px;color:#8f97a2;font-size:13px }
+    footer .wrap { display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap }
+    @media (max-width:760px) { .hero { grid-template-columns:1fr;gap:34px;padding:48px 0 55px }.preview{transform:none}.features{grid-template-columns:1fr}.install{grid-template-columns:1fr;gap:18px} nav{gap:13px} }
+    @media (max-width:440px) { .wrap{width:min(100% - 28px,1080px)} header{align-items:flex-start}.brand{max-width:190px} nav a:first-child{display:none} h1{font-size:44px}.stats{gap:5px}.stat{padding:8px}.stat b{font-size:18px} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top">COTW <span>Population Viewer</span></a>
+      <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#install">Install</a><a href="https://github.com/RvsSonder/cotw-population-viewer">Source</a></nav>
+    </header>
+    <main id="top">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">A community-made desktop companion</div>
+          <h1>Know what’s on your reserve.</h1>
+          <p class="lead">Explore population data from <em>theHunter: Call of the Wild</em> with a clean, searchable viewer made for hunters.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/RvsSonder/cotw-population-viewer/releases/latest">Download for Windows&nbsp; ↓</a>
+            <a class="button secondary" href="https://github.com/RvsSonder/cotw-population-viewer">View source</a>
+          </div>
+          <p class="fine">Free download · Windows · Reads local save files</p>
+        </div>
+        <div class="preview" aria-label="Illustrative app preview">
+          <div class="windowbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i> POPULATION VIEWER <span>Emerald Coast</span></div>
+          <div class="stats">
+            <div class="stat"><small>ANIMALS</small><b>4,006</b></div>
+            <div class="stat gold"><small>RARE FURS</small><b>15</b></div>
+            <div class="stat blue"><small>DIAMONDS</small><b>4</b></div>
+          </div>
+          <div class="gridhead"><span>SPECIES</span><span>GENDER</span><span>FUR</span><span>TROPHY</span></div>
+          <div class="animal"><span>Red Deer</span><span>Male</span><span class="badge rare">✦ Piebald</span><span>Diamond ♦</span></div>
+          <div class="animal"><span>Fallow Deer</span><span>Female</span><span>Brown</span><span>Gold</span></div>
+          <div class="animal"><span>Red Fox</span><span>Male</span><span>Red</span><span>Silver</span></div>
+          <div class="preview-note">Illustrative preview · values shown as an example</div>
+        </div>
+      </div>
+
+      <section id="features">
+        <h2>Population data, at a glance.</h2>
+        <p class="section-lead">Choose a reserve and browse the animals recorded in its local population file.</p>
+        <div class="features">
+          <article class="feature"><div class="icon">◈</div><h3>Browse and filter</h3><p>View species, counts, sex, fur type, weight, trophy score, and group. Search the list or filter by species.</p></article>
+          <article class="feature"><div class="icon">✦</div><h3>Spot special animals</h3><p>See rare fur totals and markers for predicted diamonds and Great Ones.</p></article>
+          <article class="feature"><div class="icon">⌂</div><h3>Private and read-only</h3><p>Your population files stay on your computer. The app reads them without changing or uploading game saves.</p></article>
+        </div>
+      </section>
+
+      <section id="install">
+        <div class="install">
+          <div>
+            <h2>Up and running in a minute.</h2>
+            <p class="section-lead">No Python setup needed for the Windows download.</p>
+            <ol><li>Download the Windows ZIP from the release page.</li><li>Extract the ZIP to a folder.</li><li>Open <strong>COTW Population Viewer.exe</strong>.</li><li>If your save folder isn’t detected, choose the folder containing your <code>animal_population_*</code> files.</li></ol>
+            <a class="button" href="https://github.com/RvsSonder/cotw-population-viewer/releases/latest">Get the latest release&nbsp; ↓</a>
+          </div>
+          <div class="callout"><strong>About the data</strong><br>Diamond markers are predictions based on stored trophy scores. Fur types are reconstructed from the save seed, so some species may show “Unknown.” Population files do not include animals’ current world locations.</div>
+        </div>
+      </section>
+    </main>
+    <footer><div class="wrap"><span>Made by RvsSonder · COTW Population Viewer</span><span>Unofficial community project. Not affiliated with Expansive Worlds or Avalanche Studios.</span></div></footer>
+  </div>
+</body>
+</html>
