@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+.build_tools/
+*.spec
+viewer_debug.log
+viewer_error.log
+*.zip
+*.exe
